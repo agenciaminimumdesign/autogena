@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5f3924">
+  <title>Autógena | Estética e Cicatrização</title>
+  <meta name="description" content="Entre em contato com a Autógena pelo WhatsApp de Estética ou de Cicatrização. Acesse também o Instagram e nossa localização.">
+  <meta property="og:title" content="Autógena | Estética e Cicatrização">
+  <meta property="og:description" content="WhatsApp de Estética e Cicatrização, Instagram e localização da Autógena.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card" aria-label="Autógena — Estética e Cicatrização">
+    <div class="composition">
+      <h1 class="sr-only">Autógena — Estética e Cicatrização</h1>
+      <img class="logo" src="assets/logo.png" width="1982" height="1086" alt="Autógena — Estética e Cicatrização" fetchpriority="high">
+
+      <nav class="quick-links" aria-label="Acessos rápidos">
+        <a class="quick-link quick-whatsapp" id="atalho-estetica" href="#contatos-estetica" data-open-estetica aria-label="WhatsApp de Estética: escolher um dos dois contatos">
+          <img src="assets/whatsapp.png" width="282" height="282" alt="" aria-hidden="true">
+        </a>
+        <a class="quick-link quick-instagram" id="atalho-instagram" href="https://www.instagram.com/autogenaestetica" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Autógena, abre em nova aba">
+          <img src="assets/instagram.png" width="297" height="296" alt="" aria-hidden="true">
+        </a>
+        <a class="quick-link quick-address" id="atalho-endereco" href="https://share.google/BDE4P5qDvTWP3dhrY" target="_blank" rel="noopener noreferrer" aria-label="Endereço da Autógena no mapa, abre em nova aba">
+          <img src="assets/endereco.png" width="305" height="305" alt="" aria-hidden="true">
+        </a>
+      </nav>
+
+      <nav class="btns" aria-label="Contatos e localização">
+        <a class="btn btn-estetica" id="whatsapp-estetica" href="#contatos-estetica" data-open-estetica aria-label="WhatsApp — Estética: escolher um dos dois contatos">
+          <img class="label" src="assets/rotulo-estetica.png" width="1427" height="81" alt="" aria-hidden="true">
+          <span class="sr-only">WhatsApp — Estética</span>
+        </a>
+        <a class="btn btn-instagram" id="instagram" href="https://www.instagram.com/autogenaestetica" target="_blank" rel="noopener noreferrer" aria-label="Instagram, abre em nova aba">
+          <img class="label" src="assets/rotulo-instagram.png" width="705" height="64" alt="" aria-hidden="true">
+          <span class="sr-only">Instagram</span>
+        </a>
+        <a class="btn btn-address" id="endereco" href="https://share.google/BDE4P5qDvTWP3dhrY" target="_blank" rel="noopener noreferrer" aria-label="Endereço no mapa, abre em nova aba">
+          <img class="label" src="assets/rotulo-endereco.png" width="628" height="77" alt="" aria-hidden="true">
+          <span class="sr-only">Endereço</span>
+        </a>
+        <a class="btn btn-cicatrizacao" id="whatsapp-cicatrizacao" href="https://wa.me/5537991222397" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp — Cicatrização, (37) 99122-2397, abre em nova aba">
+          <img class="label" src="assets/rotulo-cicatrizacao.png" width="1783" height="90" alt="" aria-hidden="true">
+          <span class="sr-only">WhatsApp — Cicatrização</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <dialog id="contatos-estetica" class="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-description">
+    <div class="dialog-heading">
+      <h2 id="contact-title">WhatsApp · Estética</h2>
+      <a class="close-dialog" href="#" aria-label="Fechar seleção de contato" data-close-dialog><span aria-hidden="true">×</span></a>
+    </div>
+    <p id="contact-description">Escolha um contato para conversar.</p>
+    <div class="contact-options">
+      <a class="contact-option" id="estetica-37" href="https://wa.me/5537991166446" target="_blank" rel="noopener noreferrer" aria-label="Estética, WhatsApp (37) 99116-6446, abre em nova aba">
+        <span class="contact-label">Estética</span>
+        <span class="contact-number">(37) 99116-6446</span>
+      </a>
+      <a class="contact-option" id="estetica-21" href="https://wa.me/5521994746474" target="_blank" rel="noopener noreferrer" aria-label="Estética, WhatsApp (21) 99474-6474, abre em nova aba">
+        <span class="contact-label">Estética</span>
+        <span class="contact-number">(21) 99474-6474</span>
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+  (() => {
+    const dialog = document.getElementById('contatos-estetica');
+    const triggers = [...document.querySelectorAll('[data-open-estetica]')];
+    let previousFocus = null;
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    for (const trigger of triggers) {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', 'contatos-estetica');
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        previousFocus = trigger;
+        if (!dialog.open) dialog.showModal();
+        document.body.classList.add('dialog-open');
+        document.getElementById('estetica-37').focus({ preventScroll: true });
+      });
+    }
+    dialog.querySelector('[data-close-dialog]').addEventListener('click', event => {
+      if (dialog.open) {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('dialog-open');
+      if (previousFocus) previousFocus.focus({ preventScroll: true });
+    });
+    for (const contact of dialog.querySelectorAll('.contact-option')) {
+      contact.addEventListener('click', () => dialog.close());
+    }
+  })();
+  </script>
+</body>
+</html>
