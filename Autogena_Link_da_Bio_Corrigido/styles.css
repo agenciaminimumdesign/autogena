@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light;
+  --brown: #5f3924;
+  --cream: #f4f0e9;
+  --sage: #cbd0bf;
+  --white: #ffffff;
+  --backdrop: url(assets/fundo.png);
+  --card-width: min(calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(420px, calc(100dvh * .5625), 600px));
+  --card-height: calc(var(--card-width) / .5625);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  min-height: 100%;
+  background: #2a1710;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background-color: #2a1710;
+  background-image: var(--backdrop);
+  background-position: center env(safe-area-inset-top, 0px);
+  background-size: 100% var(--card-height);
+  background-repeat: no-repeat;
+  color: var(--brown);
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 480px);
+  width: var(--card-width);
+  max-width: 100%;
+  margin: 0 auto;
+}
+.composition {
+  position: relative;
+  height: 177.777778cqw;
+  background-color: #2a1710;
+  background-image: var(--backdrop);
+  background-position: center top;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.logo {
+  position: absolute;
+  display: block;
+  left: 19.413580cqw;
+  top: 25.185185cqw;
+  width: 61.172840cqw;
+  height: auto;
+}
+.quick-link {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.quick-link img { display: block; height: auto; flex: none; }
+.quick-whatsapp { left: 34.598765cqw; top: 76.419753cqw; }
+.quick-whatsapp img { width: 8.703704cqw; }
+.quick-instagram { left: 50.015432cqw; top: 76.388889cqw; }
+.quick-instagram img { width: 9.166667cqw; }
+.quick-address { left: 66.219136cqw; top: 76.250000cqw; }
+.quick-address img { width: 9.413580cqw; }
+
+/* Each large link covers the white button. The original shadow is decorative. */
+.btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left: 5.365525cqw;
+  width: 89.268950cqw;
+  height: max(15.829286cqw, 46px);
+  border: 0;
+  border-radius: 2.5cqw;
+  color: #000;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  isolation: isolate;
+  transition: filter .16s ease;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -2.486380cqw;
+  top: -1.998863cqw;
+  width: 94.241716cqw;
+  height: 20.788177cqw;
+  background: url(assets/botao.png) center / 100% 100% no-repeat;
+}
+.btn-estetica { top: 90.234961cqw; }
+.btn-instagram { top: 109.634254cqw; }
+.btn-address { top: 129.148349cqw; }
+.btn-cicatrizacao { top: 148.988738cqw; }
+.btn .label {
+  display: block;
+  position: relative;
+  height: auto;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+/* Original Logam lettering, extracted from the PDF. Minimum scale equals 12px type. */
+.btn-estetica .label { width: max(44.043210cqw, 190.267px); }
+.btn-instagram .label { width: max(21.759259cqw, 94px); }
+.btn-address .label { width: max(19.382716cqw, 83.733px); }
+.btn-cicatrizacao .label { width: max(55.030864cqw, 237.733px); }
+
+.btn:focus-visible, .quick-link:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px var(--cream);
+}
+.btn:active, .quick-link:active { filter: brightness(.91); }
+@media (hover: hover) {
+  .btn:hover { filter: brightness(.95); }
+  .quick-link:hover { filter: brightness(1.13); }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
